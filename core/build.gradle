@@ -17,8 +17,8 @@ repositories {
 
 dependencies {
     // depends on what was shipped with Spigot for Minecraft 1.17
-    compileOnly 'com.google.code.gson:gson:2.8.0'
-    compileOnly 'org.xerial:sqlite-jdbc:3.34.0'
+    compileOnly 'com.google.code.gson:gson:2.14.0'
+    compileOnly 'org.xerial:sqlite-jdbc:3.53.4.0'
 }
 
 jar {

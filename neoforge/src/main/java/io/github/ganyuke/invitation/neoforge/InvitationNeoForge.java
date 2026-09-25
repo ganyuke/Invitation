@@ -16,6 +16,8 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -34,6 +36,12 @@ public final class InvitationNeoForge {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         Path configDir = FMLPaths.CONFIGDIR.get().resolve("invitation");
+
+        try {
+            Files.createDirectories(configDir);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not create Invitation config directory", e);
+        }
 
         Connection conn;
         try {

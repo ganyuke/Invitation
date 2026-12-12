@@ -2,7 +2,7 @@
 
 Let your friends invite their friends without your knowledge! In less cynical terms, no longer will your friends have to beg you to whitelist their friends for the annual summer Minecraft survival multiplayer server. Tell them to do it themselves!
 
-Available for **Spigot / Paper / Purpur** (Minecraft 1.17 to 26.2), **Fabric** (26.2), and **NeoForge** (26.2). Tested to work on Spigot 1.17 and Paper 26.1.2.
+Available for **Spigot / Paper / Purpur** (Minecraft 1.17 to 26.4), **Fabric** (26.4), and **NeoForge** (26.4). Tested to work on Spigot 1.17, Paper 26.1.2.
 
 This is a pretty wrapper around vanilla functionality. If there's something more than invites that you expect this plugin to do, it almost certainly already exists in vanilla: blacklists (`/ban`), kick on uninvite (`enforce-whitelist=true`), and invite revocation (`/whitelist remove`).
 
@@ -25,9 +25,12 @@ No extra JDBC plugin is required — Spigot/Paper already ship SQLite on the ser
 ### Fabric / NeoForge
 
 1. Build or download the mod jar for your loader.
-2. Install [Minecraft SQLite JDBC](https://modrinth.com/plugin/minecraft-sqlite-jdbc) in `mods/`.
-3. Install the Invitation mod jar in `mods/`.
-4. Start your server.
+2. (Fabric-only) Install additional dependencies for Fabric:
+   - [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version.
+   - (Optional) [Fabric Permissions API](https://modrinth.com/mod/fabric-permissions-api) 0.7.2 or later.
+3. Install [Minecraft SQLite JDBC](https://modrinth.com/plugin/minecraft-sqlite-jdbc) in `mods/`.
+4. Install the Invitation mod jar in `mods/`. 
+5. Start your server.
 
 ## User guide
 

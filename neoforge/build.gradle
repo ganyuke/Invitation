@@ -14,7 +14,7 @@ repositories {
 dependencies {
     jarJar(implementation(project(':core')))
 //    implementation('org.xerial:sqlite-jdbc:3.53.2.0')
-    implementation "maven.modrinth:minecraft-sqlite-jdbc:3.53.2.0+2026-06-06"
+    implementation "maven.modrinth:minecraft-sqlite-jdbc:3.53.4.0+2026-08-27"
 //    jarJar(implementation('org.xerial:sqlite-jdbc')) {
 //        version {
 //            prefer '3.53.2.0'

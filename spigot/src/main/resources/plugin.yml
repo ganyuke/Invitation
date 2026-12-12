@@ -14,7 +14,7 @@ commands:
     permission: invite.use
   invitelog:
     description: Show invite logs (recent, or sent/recieved for a player with pages).
-    usage: /invitelog [recent [page]] OR /invitelog <sent|recieved> <player> [page]
+    usage: /invitelog [recent [page]] OR /invitelog <sent|received> <player> [page]
     permission: invite.log
 
 permissions:

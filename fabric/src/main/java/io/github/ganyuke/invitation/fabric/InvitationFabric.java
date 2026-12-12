@@ -5,6 +5,7 @@ import io.github.ganyuke.invitation.common.commands.InvitationCommands;
 import io.github.ganyuke.invitation.common.listeners.PlayerJoinHandler;
 import io.github.ganyuke.invitation.fabric.permissions.FabricCommandPermissions;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -20,9 +21,13 @@ public final class InvitationFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        FabricCommandPermissions permissions = new FabricCommandPermissions();
+        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) ->
+                InvitationCommands.register(dispatcher, bootstrap::core, permissions));
+
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             Path configDir = FabricLoader.getInstance().getConfigDir().resolve("invitation");
-            if (!bootstrap.start(
+            bootstrap.start(
                     server,
                     configDir,
                     logger,
@@ -32,13 +37,6 @@ public final class InvitationFabric implements ModInitializer {
                         return t;
                     }),
                     null
-            )) {
-                return;
-            }
-            InvitationCommands.register(
-                    server.getCommands().getDispatcher(),
-                    bootstrap.core(),
-                    new FabricCommandPermissions(logger)
             );
         });
 

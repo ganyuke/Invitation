@@ -17,6 +17,13 @@ ordering = "NONE"
 side = "SERVER"
 
 [[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.${mod_id}]]
 modId = "sqlite_jdbc"
 type = "required"
 versionRange = "*"

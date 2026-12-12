@@ -53,7 +53,7 @@ public final class ConfigLoader {
     public static void ensureDefaultFromClasspath(Path configFile, Class<?> resourceAnchor) throws IOException {
         if (!Files.isRegularFile(configFile)) {
             Files.createDirectories(configFile.getParent());
-            try (InputStream in = resourceAnchor.getResourceAsStream("/config.yml")) {
+            try (InputStream in = resourceAnchor.getResourceAsStream("config.yml")) {
                 if (in == null) {
                     throw new IOException("Default config.yml missing from jar");
                 }

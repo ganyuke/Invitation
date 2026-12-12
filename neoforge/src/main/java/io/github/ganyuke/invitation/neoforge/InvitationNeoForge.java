@@ -10,6 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -34,6 +35,11 @@ public final class InvitationNeoForge {
     }
 
     @SubscribeEvent
+    public void onRegisterCommands(RegisterCommandsEvent event) {
+        InvitationCommands.register(event.getDispatcher(), BOOTSTRAP::core, new NeoForgeCommandPermissions());
+    }
+
+    @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         Path configDir = FMLPaths.CONFIGDIR.get().resolve("invitation");
 
@@ -50,7 +56,7 @@ public final class InvitationNeoForge {
             throw new RuntimeException(e);
         }
 
-        if (!BOOTSTRAP.start(
+        BOOTSTRAP.start(
                 event.getServer(),
                 configDir,
                 LOGGER,
@@ -60,13 +66,6 @@ public final class InvitationNeoForge {
                     return t;
                 }),
                 conn
-        )) {
-            return;
-        }
-        InvitationCommands.register(
-                event.getServer().getCommands().getDispatcher(),
-                BOOTSTRAP.core(),
-                new NeoForgeCommandPermissions()
         );
     }
 

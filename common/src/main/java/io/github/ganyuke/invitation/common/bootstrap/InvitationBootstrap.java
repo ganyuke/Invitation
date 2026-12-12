@@ -19,7 +19,7 @@ import java.util.concurrent.Executor;
 public final class InvitationBootstrap {
     private InvitationCore core;
 
-    public boolean start(MinecraftServer server, Path configDir, Logger logger, Executor asyncExecutor, Connection conn) {
+    public void start(MinecraftServer server, Path configDir, Logger logger, Executor asyncExecutor, Connection conn) {
         MinecraftLoggerPort loggerPort = new MinecraftLoggerPort(logger);
         VanillaWhitelistPort whitelistPort = new VanillaWhitelistPort(server, loggerPort);
 
@@ -40,14 +40,11 @@ public final class InvitationBootstrap {
                     loggerPort,
                     conn
             );
-            return true;
         } catch (IOException e) {
             logger.error("Failed to load Invitation config: {}", e.getMessage());
-            return false;
         } catch (SqliteUnavailableException e) {
             logger.error("SQLite is unavailable; Invitation cannot start. "
                     + "Recommend installing minecraft-sqlite-jdbc.");
-            return false;
         }
     }
 
